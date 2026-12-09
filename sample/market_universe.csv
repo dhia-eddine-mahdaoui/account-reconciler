@@ -1,0 +1,14 @@
+﻿id,name,domain,country,segment,employees
+U001,Bauwerk Lindner GmbH & Co. KG,bauwerk-lindner.de,DE,Construction,850
+U002,Nordhaven Construction Ltd,nordhaven.co.uk,GB,Construction,1200
+U003,Chemie Rhein AG,chemie-rhein.com,DE,Specialty Chemicals,3100
+U004,Alpine Specialty Coatings AG,alpinecoatings.ch,CH,Specialty Chemicals,420
+U005,Medivance Life Sciences Inc.,medivance.com,US,Life Sciences & Healthcare,5200
+U006,Thames Build and Civil Ltd,thamesbuild.co.uk,GB,Construction,640
+U007,Verdant Polymers SA,verdant-polymers.fr,FR,Specialty Chemicals,780
+U008,Kestrel Surgical Systems Inc,kestrelsurgical.com,US,Life Sciences & Healthcare,950
+U009,Hafenstadt Baustoffe KG,hafenstadt-baustoffe.de,DE,Construction,230
+U010,Ostmark Immobilien Entwicklungs GmbH,,AT,Construction,160
+U011,Brenner Pass Tunnelbau GmbH,brenner-tunnelbau.at,AT,Construction,540
+U012,Lumen Diagnostics Ltd,lumendx.co.uk,GB,Life Sciences & Healthcare,310
+U013,Saltmarsh Resins Ltd,saltmarsh-resins.co.uk,GB,Specialty Chemicals,95

@@ -1,0 +1,17 @@
+﻿id,name,website,country,contact_email,pipeline_value,currency
+C001,Bauwerk Lindner GmbH,https://www.bauwerk-lindner.de/,DE,j.meier@bauwerk-lindner.de,"1.250.000,00",EUR
+C002,Bauwerk Lindner,bauwerk-lindner.de,DE,,"250,000",EUR
+C003,Nordhaven Construction Ltd,,GB,s.okafor@nordhaven.co.uk,£ 800k,GBP
+C004,Nordhaven Construction Limited,www.nordhaven.co.uk,GB,,,GBP
+C005,Chemie Rhein AG,http://chemie-rhein.com,DE,info@chemie-rhein.com,2.4m,EUR
+C006,Rhein Chemie Aktiengesellschaft,,DE,a.kraus@gmail.com,90000,EUR
+C007,Alpine Specialty Coatings,,CH,m.huber@alpinecoatings.ch,"CHF 430,000",CHF
+C008,Medivance Life Sciences Inc,medivance.com,US,not-an-email,"$1,100,000",USD
+C009,Medivance Lifesciences,,US,,,USD
+C010,Thames Build & Civil,thamesbuild.co.uk,GB,,310000,GBP
+C011,Verdant Polymers SA,verdant-polymers.fr,FR,c.durand@verdant-polymers.fr,about 500k,EUR
+C012,Kestrel Surgical Systems,kestrelsurgical.com,,t.lee@kestrelsurgical.com,640000,USD
+C012,Duplicate Id Row,x.com,US,,1,USD
+,Nameless Row,y.com,US,,1,USD
+C014,Hafenstadt Baustoffe KG,not a website,DE,,75000,EUR
+C015,Ostmark Immobilien Entwicklung,,AT,,120000,EUR

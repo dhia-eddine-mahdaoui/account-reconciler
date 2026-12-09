@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Account reconciler</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:14px system-ui,sans-serif;margin:0;color:#1d2433;background:#f6f7f9}
+header{background:#1d2433;color:#fff;padding:14px 24px}main{padding:20px 24px;max-width:1200px;margin:auto}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.card{background:#fff;border-radius:8px;padding:12px 16px;min-width:140px;box-shadow:0 1px 2px #0002}
+.card b{display:block;font-size:22px}table{border-collapse:collapse;width:100%;background:#fff;margin-bottom:24px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid #e5e7eb}th{background:#eef0f4}
+.auto{color:#047857}.review{color:#b45309}.unmatched{color:#b91c1c}.error{color:#b91c1c}.warning{color:#b45309}
+button{padding:8px 14px;border:0;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer;margin-right:8px}
+textarea{width:49%;height:90px;font:12px monospace}#err{color:#b91c1c;margin:8px 0}h2{margin-top:28px}
+</style></head><body>
+<header><h2 style="margin:0">Account reconciler</h2>CRM export vs market universe: dedupe, match, quality report</header>
+<main>
+<p>Paste CSVs (or load the bundled sample), then reconcile.</p>
+<textarea id="crm" placeholder="CRM export CSV"></textarea> <textarea id="uni" placeholder="Market data CSV"></textarea><br><br>
+<button onclick="loadSample()">Load sample</button><button onclick="go()">Reconcile</button>
+<div id="err"></div><div id="out"></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=n=>new Intl.NumberFormat('en',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+async function loadSample(){const r=await (await fetch('/api/sample')).json();$('crm').value=r.crm;$('uni').value=r.universe;}
+async function go(){
+  $('err').textContent='';
+  const res=await fetch('/api/reconcile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({crm:$('crm').value,universe:$('uni').value})});
+  const d=await res.json(); if(!res.ok){$('err').textContent=d.error;$('out').innerHTML='';return;}
+  const s=d.summary;
+  const card=(k,v)=>`<div class="card">${k}<b>${esc(v)}</b></div>`;
+  let h='<div class="cards">'+card('CRM rows',s.crm_rows)+card('Unique accounts',s.unique_accounts)+card('Duplicates merged',s.duplicates_merged)+
+   card('Matched',s.matched)+card('Needs review',s.needs_review)+card('Unmatched',s.unmatched)+card('Pipeline matched',s.pipeline_matched_pct+'%')+card('Market accounts not in CRM',s.universe_whitespace)+'</div>';
+  h+='<h2>Accounts</h2><table><tr><th>Name</th><th>CRM ids</th><th>Country</th><th>Segment</th><th>Pipeline</th><th>Match</th><th>Reason</th></tr>'+
+   d.accounts.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.crm_ids.join(', '))}</td><td>${esc(a.country)}</td><td>${esc(a.segment)}</td><td>${eur(a.pipeline_eur)}</td><td class="${a.match_status}">${a.match_status} ${a.match_score}</td><td>${esc(a.match_reason)}</td></tr>`).join('')+'</table>';
+  h+='<h2>Review queue</h2><table><tr><th>CRM account</th><th>Candidates</th></tr>'+
+   d.review_queue.map(a=>`<tr><td>${esc(a.name)}</td><td>${a.candidates.map(c=>esc(c.name)+' ('+c.score+')').join('<br>')}</td></tr>`).join('')+'</table>';
+  h+='<h2>Data-quality issues ('+d.issues.length+')</h2><table><tr><th>Row</th><th>Id</th><th>Severity</th><th>Issue</th></tr>'+
+   d.issues.map(i=>`<tr><td>${i.row}</td><td>${esc(i.id)}</td><td class="${i.severity}">${i.severity}</td><td>${esc(i.issue)}</td></tr>`).join('')+'</table>';
+  h+='<h2>Market accounts not in CRM</h2><table><tr><th>Name</th><th>Country</th><th>Segment</th><th>Employees</th></tr>'+
+   d.whitespace.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.country)}</td><td>${esc(u.segment)}</td><td>${esc(u.employees)}</td></tr>`).join('')+'</table>';
+  $('out').innerHTML=h;
+}
+</script></body></html>
