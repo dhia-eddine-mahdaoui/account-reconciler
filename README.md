@@ -1,5 +1,7 @@
 # account-reconciler
 
+[![PyPI](https://img.shields.io/pypi/v/account-reconciler)](https://pypi.org/project/account-reconciler/)
+
 Clean, deduplicate and match a CRM account export against an external market dataset, then report what is wrong with it.
 
 ![Web UI](https://raw.githubusercontent.com/dhia-eddine-mahdaoui/account-reconciler/HEAD/docs/ui.png)
