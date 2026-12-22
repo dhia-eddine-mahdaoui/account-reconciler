@@ -15,7 +15,7 @@ Clean, deduplicate and match a CRM account export against an external market dat
 
 ## Installation
 
-Requires Python 3.9+.
+Requires Python 3.10+.
 
 ```bash
 pip install account-reconciler
