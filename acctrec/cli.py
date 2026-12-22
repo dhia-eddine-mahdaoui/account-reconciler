@@ -1,15 +1,15 @@
-"""Command line: python -m acctrec.cli --crm crm.csv --universe universe.csv --out out/"""
+"""Command line: account-reconciler --crm crm.csv --universe universe.csv --out out/"""
 import argparse
 import sys
 from pathlib import Path
 
 from . import pipeline
 
-SAMPLE = Path(__file__).resolve().parent.parent / "sample"
+SAMPLE = Path(__file__).resolve().parent / "sample"
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="acctrec", description="Reconcile a CRM account export against a market universe.")
+    ap = argparse.ArgumentParser(prog="account-reconciler", description="Reconcile a CRM account export against a market universe.")
     ap.add_argument("--crm", default=str(SAMPLE / "crm_export.csv"))
     ap.add_argument("--universe", default=str(SAMPLE / "market_universe.csv"))
     ap.add_argument("--out", default="out", help="output directory")

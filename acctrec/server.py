@@ -7,7 +7,7 @@ from pathlib import Path
 from . import pipeline
 
 ROOT = Path(__file__).resolve().parent
-SAMPLE = ROOT.parent / "sample"
+SAMPLE = ROOT / "sample"
 MAX_BODY = 5 * 1024 * 1024
 
 
@@ -52,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(prog="account-reconciler-web")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8080)
     a = ap.parse_args()

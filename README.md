@@ -1,8 +1,8 @@
-﻿# account-reconciler
+# account-reconciler
 
 Clean, deduplicate and match a CRM account export against an external market dataset, then report what is wrong with it.
 
-![Web UI](docs/ui.png)
+![Web UI](https://raw.githubusercontent.com/dhia-eddine-mahdaoui/account-reconciler/HEAD/docs/ui.png)
 
 ## Features
 
@@ -18,13 +18,14 @@ Clean, deduplicate and match a CRM account export against an external market dat
 Requires Python 3.9+.
 
 ```bash
-git clone https://github.com/dhia-eddine-mahdaoui/account-reconciler.git
-cd account-reconciler
+pip install account-reconciler
 ```
 
-Or with Docker:
+Or with Docker, from a clone:
 
 ```bash
+git clone https://github.com/dhia-eddine-mahdaoui/account-reconciler.git
+cd account-reconciler
 docker compose up --build
 ```
 
@@ -33,7 +34,7 @@ docker compose up --build
 **Web UI**
 
 ```bash
-python -m acctrec.server            # http://127.0.0.1:8080
+account-reconciler-web            # http://127.0.0.1:8080
 ```
 
 Paste the two CSVs (or click **Load sample**) and press **Reconcile**.
@@ -41,8 +42,8 @@ Paste the two CSVs (or click **Load sample**) and press **Reconcile**.
 **CLI**
 
 ```bash
-python -m acctrec.cli --out out                                         # bundled sample data
-python -m acctrec.cli --crm my_crm.csv --universe my_market.csv --out out
+account-reconciler --out out                                         # bundled sample data
+account-reconciler --crm my_crm.csv --universe my_market.csv --out out
 ```
 
 Writes `out/accounts.csv` (reconciled accounts) and `out/report.json` (issues, review queue, accounts missing from the CRM).
@@ -75,5 +76,5 @@ acctrec/
   pipeline.py    validation, merge, summary, CSV/JSON output
   cli.py         command line
   server.py      web UI + JSON API
-sample/          example CRM export and market dataset
+  sample/        example CRM export and market dataset
 ```

@@ -4,7 +4,7 @@ from acctrec.resolve import find_duplicates, match_to_universe, name_similarity
 from acctrec import pipeline
 from pathlib import Path
 
-S = Path(__file__).resolve().parent.parent / "sample"
+S = Path(__file__).resolve().parent.parent / "acctrec" / "sample"
 
 
 class Normalise(unittest.TestCase):
